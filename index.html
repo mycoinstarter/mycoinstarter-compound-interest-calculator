@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free, independent compound interest calculator from MyCoinStarter. Project contributions, compare returns, adjust for inflation and export your results.">
+  <meta name="theme-color" content="#116b56">
+  <title>Compound Interest Calculator | MyCoinStarter</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/compound.css">
+  <script defer src="js/compound-math.js"></script>
+  <script defer src="js/compound.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#ci-form">Skip to calculator</a>
+  <header class="topbar"><div class="shell nav">
+    <a class="brand" href="./index.html" aria-label="MyCoinStarter Compound Interest Calculator">
+      <img src="assets/favicon.svg" width="38" height="38" alt="">
+      <span>MyCoin<span>Starter</span></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#ci-form">Calculator</a>
+      <a href="#how-it-works">How it works</a>
+      <a class="original-site" href="https://mycoinstarter.com/">MyCoinStarter.com ↗</a>
+    </nav>
+  </div></header>
+  <main class="shell seo-main">
+<div id="ci">
+  <header class="ci-intro">
+    <p class="eyebrow">MYCOINSTARTER · INVESTMENT PLANNING</p>
+    <h1>Compound Interest Calculator</h1>
+    <p>With compound interest, your earnings start earning money too. At 5% compounded annually, $1,000 earns $50 in year one and $52.50 in year two. Try your own numbers to see how that gap grows.</p>
+  </header>
+  <noscript>Enable JavaScript to calculate a projection in your browser.</noscript>
+  <div class="ci-layout">
+    <form class="ci-box" id="ci-form">
+      <div class="ci-row"><h2>Your plan</h2><button type="reset">Reset</button></div>
+      <label>Currency<select name="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>RON</option><option>AED</option><option>AUD</option><option>BRL</option><option>CAD</option><option>CHF</option><option>EGP</option><option>IDR</option><option>INR</option><option>JPY</option><option>MXN</option><option>PLN</option><option>SAR</option><option>TRY</option><option>VND</option></select></label>
+      <label>Initial investment<input type="number" name="initial" min="0" max="1000000000" step="0.01" value="10000" required></label>
+      <label>Monthly contribution<input type="number" name="monthly" min="0" max="10000000" step="0.01" value="500" required></label>
+      <div class="ci-pair">
+        <label>Annual nominal rate (%)<input type="number" name="rate" min="-50" max="50" step="0.01" value="8" required></label>
+        <label>Years<input type="number" name="years" min="1" max="80" step="1" value="30" required></label>
+      </div>
+      <details id="ci-options">
+        <summary>Advanced settings</summary>
+        <label>Compounding frequency<select name="frequency"><option value="1">Annually</option><option value="2">Twice a year</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></label>
+        <label>Annual increase in deposits (%)<input type="number" name="increase" min="0" max="20" step="0.01" value="0" required></label>
+        <label>Annual inflation (%)<input type="number" name="inflation" min="-5" max="30" step="0.01" value="3" required></label>
+      </details>
+      <p class="ci-note" id="ci-assume"></p>
+      <p role="alert" id="ci-error" hidden></p>
+      <button type="submit" id="ci-jump">View projection ↓</button>
+    </form>
+    <section class="ci-box" id="ci-result" aria-label="Projection">
+      <div class="ci-row"><span id="ci-horizon"></span><span id="ci-unit"></span></div>
+      <strong id="ci-total" aria-live="polite"></strong>
+      <div class="ci-stats">
+        <div>Total invested<b id="ci-paid"></b></div>
+        <div>Net growth<b id="ci-gain"></b></div>
+        <div>Today's money<b id="ci-real"></b></div>
+      </div>
+      <div class="ci-row"><h3>Balance over time</h3><div class="chart-legend"><span class="ci-balance-key">Balance</span><span class="ci-key">Deposits</span></div></div>
+      <canvas id="ci-chart" height="210" role="img" aria-label="Projected balance and deposits by year. Exact figures in the annual table."></canvas>
+      <label class="ci-read"><span id="ci-readout"></span><input id="ci-year" aria-label="Inspect year" type="range" min="0" max="30" value="30"></label>
+      <div class="ci-actions"><button type="button" id="ci-link">Copy plan link</button><button type="button" id="ci-image">Save image</button><button type="button" id="ci-csv">Export CSV</button></div>
+      <p class="ci-note" id="ci-message" role="status">Plan links include the amounts and rates you enter.</p>
+    </section>
+  </div>
+  <div id="ci-more">
+    <div class="ci-analysis">
+      <section class="ci-box"><h2>The cost of waiting</h2><p>Same end date, later first deposit. Waiting reduces both your contributions and their time to grow.</p><div id="ci-wait"></div></section>
+      <section class="ci-box"><h2>Compare returns</h2><p>Keep deposits fixed and move the annual rate by two percentage points in either direction.</p><div id="ci-compare"></div></section>
+      <section class="ci-box"><h2>Where it comes from</h2><div id="ci-ring" aria-hidden="true"></div><p id="ci-split"></p></section>
+    </div>
+    <details class="ci-box"><summary>Year-by-year breakdown</summary>
+      <div class="ci-scroll" tabindex="0" role="region" aria-label="Annual results">
+        <table class="seo-table"><thead><tr><th>Year</th><th>Total invested</th><th>Net growth</th><th>Balance</th><th>Today's money</th></tr></thead><tbody id="ci-rows"></tbody></table>
+      </div>
+    </details>
+  </div>
+  <section class="ci-box ci-help" id="how-it-works">
+    <h2>How compound interest works</h2>
+    <p>Simple interest pays the same amount each year on a fixed principal. With compounding, you reinvest the earnings. In the 5% example above, after ten years you’d have $1,628.89 instead of $1,500.</p>
+    <details><summary>How are the projections calculated?</summary>
+      <p>The annual rate is nominal. For a decimal rate r and n compounding periods per year, the monthly growth factor is (1 + r/n) raised to the power n/12. Each month we multiply the previous balance by this factor, then add your deposit. This smooths interest between credit dates. Deposits increase once per year, starting in year two.</p>
+      <p>For a delayed start, the initial investment and monthly deposits both begin later, with no earnings or deposits during the wait. The comparison uses the same starting amounts and deposit increases from that point.</p></details>
+    <details><summary>Can I use this for stocks or ETFs?</summary><p>Yes, as a hypothetical scenario with dividends reinvested. If you enter an effective annual return, select annual compounding. Market returns vary and you can lose money. Fees and taxes are excluded. The default rate is an example, not a forecast.</p></details>
+    <details><summary>What does “today’s money” mean?</summary><p>We divide each future balance by (1 + annual inflation) raised to the number of years elapsed. This estimates purchasing power. Selecting a different currency only changes the unit, with no currency conversion.</p></details>
+    <details><summary>How long could it take to double my investment?</summary><p>The Rule of 72 gives a rough estimate for a lump sum. Divide 72 by a positive annual return expressed as a percentage. At 8% that’s about nine years, without additional deposits.</p></details>
+  </section>
+  <section class="ci-box ci-next">
+    <h2>Explore the full MyCoinStarter platform</h2>
+    <p>MyCoinStarter is a free educational platform for crypto investors, with investment guides, financial calculators, portfolio planning, exchange comparisons and daily crypto news.</p>
+    <a class="seo-cta" href="https://mycoinstarter.com/">Visit MyCoinStarter ↗</a>
+    <p><a class="original-link" href="https://mycoinstarter.com/compound-interest-calculator">Try the original online calculator ↗</a></p>
+  </section>
+  <p class="disclaimer">Illustrative projections only. Actual returns may fluctuate, including losses. Taxes and fees are excluded; nothing here is personalized investment advice.</p>
+</div>
+  </main>
+  <footer class="shell footer">
+    <div><strong>MyCoinStarter</strong><p>A standalone tool from <a href="https://mycoinstarter.com/">mycoinstarter.com</a>.</p><p>Runs locally. No accounts, analytics or wallet connections.</p></div>
+    <div class="social-group"><span>Follow us</span>
+      <div class="social-links">
+        <a href="https://x.com/MyCoinStarter" target="_blank" rel="noopener noreferrer" aria-label="MyCoinStarter on X (opens in a new tab)" title="X"><img src="assets/social/x.svg" width="20" height="20" alt=""></a>
+        <a href="https://www.youtube.com/@MyCoinStarter" target="_blank" rel="noopener noreferrer" aria-label="MyCoinStarter on YouTube (opens in a new tab)" title="YouTube"><img src="assets/social/youtube.svg" width="20" height="20" alt=""></a>
+        <a href="https://www.tiktok.com/@my.coin.starter" target="_blank" rel="noopener noreferrer" aria-label="MyCoinStarter on TikTok (opens in a new tab)" title="TikTok"><img src="assets/social/tiktok.svg" width="20" height="20" alt=""></a>
+        <a href="https://substack.com/@mycoinstarter" target="_blank" rel="noopener noreferrer" aria-label="MyCoinStarter on Substack (opens in a new tab)" title="Substack"><img src="assets/social/substack.svg" width="20" height="20" alt=""></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
