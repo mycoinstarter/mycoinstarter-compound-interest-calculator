@@ -32,4 +32,8 @@ The projections are illustrative, not investment advice. Actual returns vary; fe
 
 MIT for the standalone source code. Brand assets and trademarks are not granted under the software license; see [asset notice](assets/NOTICE.md).
 
-**Original project:** [mycoinstarter.com](https://mycoinstarter.com/)
+## Project Links
+
+- [MyCoinStarter](https://mycoinstarter.com/) — Official website and investment tools.
+- [GitHub](https://github.com/mycoinstarter/mycoinstarter-compound-interest-calculator) — Source code and development.
+- [SourceForge](https://sourceforge.net/projects/mycoinstarter/) — Project downloads and distribution.
