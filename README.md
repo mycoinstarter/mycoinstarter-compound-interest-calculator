@@ -28,12 +28,12 @@ node --test tests/*.test.mjs
 
 The projections are illustrative, not investment advice. Actual returns vary; fees and taxes are not included.
 
-## License
-
-MIT for the standalone source code. Brand assets and trademarks are not granted under the software license; see [asset notice](assets/NOTICE.md).
-
 ## Project Links
 
 - [MyCoinStarter](https://mycoinstarter.com/) — Official website and investment tools.
 - [GitHub](https://github.com/mycoinstarter/mycoinstarter-compound-interest-calculator) — Source code and development.
 - [SourceForge](https://sourceforge.net/projects/mycoinstarter/) — Project downloads and distribution.
+
+## License
+
+MIT for the standalone source code. Brand assets and trademarks are not granted under the software license; see [asset notice](assets/NOTICE.md).
