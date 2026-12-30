@@ -32,7 +32,6 @@ The projections are illustrative, not investment advice. Actual returns vary; fe
 
 - [MyCoinStarter](https://mycoinstarter.com/) — Official website and investment tools.
 - [GitHub](https://github.com/mycoinstarter/mycoinstarter-compound-interest-calculator) — Source code and development.
-- [SourceForge](https://sourceforge.net/projects/mycoinstarter/) — Project downloads and distribution.
 
 ## License
 
